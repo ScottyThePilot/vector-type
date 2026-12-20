@@ -1,4 +1,4 @@
-pub extern crate core;
+extern crate core;
 
 use core::mem::{ManuallyDrop, align_of, size_of};
 use core::marker::Sized;

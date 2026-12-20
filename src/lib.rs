@@ -275,7 +275,7 @@ macro_rules! vector_type {
         $(#[$attr_field:meta])* $field:ident:
         $(#[$attr_variant:meta])* $Variant:ident
         $(= $discrim:expr)?
-      ),* $(,)?
+      ),+ $(,)?
     }
   ) => (
     $(#[$attr_struct])*
