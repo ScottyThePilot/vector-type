@@ -40,9 +40,11 @@ pub mod private;
 /// # extern crate vector_type;
 /// # use vector_type::vector_type;
 /// vector_type!{
+///   /// An example vector struct type, representing a number of items, each associated with a language.
 ///   // The vector struct's name
 ///   pub struct Languages;
 ///
+///   /// An example vector enum type, representing one of a number of possible languages.
 ///   // Attributes are allowed, though many traits are already derived
 ///   #[derive(Default)]
 ///   // The vector enum's name, and its repr type
@@ -70,6 +72,7 @@ pub mod private;
 ///
 /// Will expand to something (roughly) like this:
 /// ```ignore
+/// /// An example vector struct type, representing a number of items, each associated with a language.
 /// // Vector structs are always repr(c)
 /// #[repr(C)]
 /// // Vector structs always derive these traits
@@ -91,6 +94,7 @@ pub mod private;
 ///   zh: T
 /// }
 ///
+/// /// An example vector enum type, representing one of a number of possible languages.
 /// #[derive(Default)]
 /// // Vector enums always have a user-specified repr type
 /// #[repr(u8)]
@@ -363,11 +367,11 @@ macro_rules! vector_type {
       }
 
       $vis_struct fn convert<U>(self) -> $VectorStruct<U> where T: core::convert::Into<U> {
-        self.map(T::into)
+        self.map(core::convert::Into::into)
       }
 
       $vis_struct fn try_convert<U>(self) -> core::result::Result<$VectorStruct<U>, T::Error> where T: core::convert::TryInto<U> {
-        self.try_map_res(T::try_into)
+        self.try_map_res(core::convert::TryInto::try_into)
       }
 
       $vis_struct const fn from_array(array: [T; $VectorEnum::VARIANTS_COUNT]) -> Self {

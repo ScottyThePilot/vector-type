@@ -23,9 +23,11 @@ Enum discriminants may be specified after the field names.
 The following code:
 ```rust
 vector_type!{
+  /// An example vector struct type, representing a number of items, each associated with a language.
   // The vector struct's name
   pub struct Languages;
 
+  /// An example vector enum type, representing one of a number of possible languages.
   // Attributes are allowed, though many traits are already derived
   #[derive(Default)]
   // The vector enum's name, and its repr type
@@ -53,7 +55,10 @@ vector_type!{
 
 Will expand to something (roughly) like this:
 ```rust
+/// An example vector struct type, representing a number of items, each associated with a language.
+// Vector structs are always repr(c)
 #[repr(C)]
+// Vector structs always derive these traits
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Languages<T> {
   /// English
@@ -72,8 +77,11 @@ pub struct Languages<T> {
   zh: T
 }
 
+/// An example vector enum type, representing one of a number of possible languages.
 #[derive(Default)]
+// Vector enums always have a user-specified repr type
 #[repr(u8)]
+// Vector enums always derive these traits
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Language {
   #[default] En, Es, Pt, Fr, De, Ru, Zh
