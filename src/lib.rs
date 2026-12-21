@@ -326,7 +326,7 @@ macro_rules! vector_type {
         core::mem::replace(self.get_mut(variant), value)
       }
 
-      #[doc = core::concat!("Zips this [`", stringify!($VectorStruct), "`] up with another, returning a [`", stringify!($VectorStruct), "`] who's values are 2-tuples of one value from each struct, corresponding to the same field.")]
+      #[doc = core::concat!("Zips this [`", stringify!($VectorStruct), "`] up with another, returning a [`", stringify!($VectorStruct), "`] whose values are 2-tuples of one value from each struct, corresponding to the same field.")]
       $vis_struct const fn zip<U>(self, other: $VectorStruct<U>) -> $VectorStruct<(T, U)> {
         // SAFETY: Transmuting between any `$VectorStruct<T>` and `$VectorStruct<U>` is valid
         // when `T` can be transmuted into `U`, and any `T` can be freely transmuted into any `ManuallyDrop<T>`
@@ -342,14 +342,16 @@ macro_rules! vector_type {
         }
       }
 
-      #[doc = core::concat!("Zips this [`", stringify!($VectorStruct), "`] up with another, returning a [`", stringify!($VectorStruct), "`] who's values are calculated by a function `f` that recieves one value from each struct.")]
-      #[doc = core::concat!("This is equivalent to `.zip(other).map(|(t, u)| f(t, u))`.")]
+      #[doc = core::concat!("Zips this [`", stringify!($VectorStruct), "`] up with another, returning a [`", stringify!($VectorStruct), "`] whose values are calculated by a function `f` that recieves one value from each struct.")]
+      ///
+      /// This is equivalent to `.zip(other).map(|(t, u)| f(t, u))`.
       $vis_struct fn zip_with<U, V>(self, other: $VectorStruct<U>, mut f: impl core::ops::FnMut(T, U) -> V) -> $VectorStruct<V> {
         self.zip(other).map(|(t, u)| f(t, u))
       }
 
       #[doc = core::concat!("Similar to [`", stringify!($VectorStruct), "::zip_with`], but each function recieves an additional parameter, a [`", stringify!($VectorEnum), "`] corresponding to the field being computed.")]
-      #[doc = core::concat!("This is equivalent to `.zip(other).map_tagged(|(t, u)| f(t, u))`.")]
+      ///
+      /// This is equivalent to `.zip(other).map_tagged(|tag, (t, u)| f(tag, t, u))`.
       $vis_struct fn zip_with_tagged<U, V>(self, other: $VectorStruct<U>, mut f: impl core::ops::FnMut($VectorEnum, T, U) -> V) -> $VectorStruct<V> {
         self.zip(other).map_tagged(|tag, (t, u)| f(tag, t, u))
       }
